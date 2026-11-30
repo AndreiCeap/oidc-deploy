@@ -31,7 +31,9 @@ Deploy: posted abc1234 to Discord
 1Claw: read prod/db-password -> 403 Forbidden, as expected (policy covers ci/** only)
 ```
 
-<!-- screenshot of the green run goes here -->
+The message the run posted to Discord ([green run log](https://github.com/AndreiCeap/oidc-deploy/actions/runs/46459622244)):
+
+![Discord message posted by the keyless deploy](docs/discord.png)
 
 ## Setup
 
