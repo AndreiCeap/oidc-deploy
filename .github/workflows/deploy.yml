@@ -1,0 +1,24 @@
+name: deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # lets the job ask GitHub for an OIDC token
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Keyless deploy (GitHub OIDC -> 1Claw)
+        run: node scripts/deploy.ts
+        env:
+          ONECLAW_AGENT_ID: ${{ secrets.ONECLAW_AGENT_ID }}   # an ID, not a key; kept as a secret so forks never see it
+          ONECLAW_VAULT_ID: ${{ vars.ONECLAW_VAULT_ID }}
+          ONECLAW_OIDC_AUDIENCE: https://github.com/${{ github.repository }}
