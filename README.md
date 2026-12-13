@@ -4,6 +4,8 @@ Keyless CI with [1Claw](https://1claw.co): this repo's GitHub Actions workflow p
 **without any 1Claw API key stored in GitHub**. The job asks GitHub for a short-lived OIDC token and exchanges it for a
 1Claw agent JWT. The agent can read `ci/**` and nothing else.
 
+![oidc-deploy demo: the keyless workflow, then the green Actions run and the Discord post](docs/demo.gif)
+
 ## How 1Claw is used
 
 | What | File | 1Claw endpoint / feature |
