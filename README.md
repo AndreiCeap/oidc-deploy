@@ -1,5 +1,7 @@
 # oidc-deploy
 
+_My CI has zero secrets to leak. You can't lose what you never had._
+
 Keyless CI with [1Claw](https://1claw.co): this repo's GitHub Actions workflow pulls its deploy secret from a 1Claw vault
 **without any 1Claw API key stored in GitHub**. The job asks GitHub for a short-lived OIDC token and exchanges it for a
 1Claw agent JWT. The agent can read `ci/**` and nothing else.
